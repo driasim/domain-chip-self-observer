@@ -1,0 +1,200 @@
+{
+  "schema_version": "spark-observer-handoff.v1",
+  "handoff_id": "handoff-001",
+  "generated_at": "2026-03-28T10:00:00Z",
+  "workspace_id": "spark-main",
+  "target_chip_key": "domain-chip-self-observer",
+  "hook": "packets",
+  "packet_bundle": {
+    "generated_at": "2026-03-28T10:00:00Z",
+    "active_only": true,
+    "packet_kind_filter": null,
+    "packet_count": 6,
+    "counts_by_kind": {
+      "self_observation": 1,
+      "incident_report": 2,
+      "repair_plan": 1,
+      "security_advisory": 1,
+      "reflection_digest": 1
+    },
+    "packets": [
+      {
+        "packet_id": "pkt:execution:1",
+        "packet_kind": "self_observation",
+        "target_surface": "spark_intelligence_builder",
+        "created_at": "2026-03-28T09:55:00Z",
+        "created_by": "builder_core",
+        "evidence_lane": "realworld_validated",
+        "severity": "high",
+        "confidence": "high",
+        "status": "open",
+        "summary": "Tool dispatch started but delivery never acknowledged.",
+        "evidence_refs": [],
+        "related_event_ids": [],
+        "related_packet_ids": [
+          "pkt:execution:2",
+          "pkt:execution:repair"
+        ],
+        "contradiction_ids": [],
+        "owner_target": "operator",
+        "content": {
+          "observation_type": "dispatch_gap"
+        }
+      },
+      {
+        "packet_id": "pkt:execution:2",
+        "packet_kind": "incident_report",
+        "target_surface": "spark_intelligence_builder",
+        "created_at": "2026-03-28T09:56:00Z",
+        "created_by": "builder_core",
+        "evidence_lane": "realworld_validated",
+        "severity": "high",
+        "confidence": "medium",
+        "status": "escalated",
+        "summary": "Intent committed without downstream delivery proof.",
+        "evidence_refs": [],
+        "related_event_ids": [],
+        "related_packet_ids": [
+          "pkt:execution:1",
+          "pkt:execution:repair"
+        ],
+        "contradiction_ids": [],
+        "owner_target": "operator",
+        "content": {
+          "issue_type": "execution_lineage_gap"
+        }
+      },
+      {
+        "packet_id": "pkt:execution:repair",
+        "packet_kind": "repair_plan",
+        "target_surface": "spark_intelligence_builder",
+        "created_at": "2026-03-28T09:57:00Z",
+        "created_by": "builder_core",
+        "evidence_lane": "realworld_validated",
+        "severity": "medium",
+        "confidence": "medium",
+        "status": "proposed_fix",
+        "summary": "Add explicit delivery acknowledgment verification.",
+        "evidence_refs": [],
+        "related_event_ids": [],
+        "related_packet_ids": [
+          "pkt:execution:1",
+          "pkt:execution:2"
+        ],
+        "contradiction_ids": [],
+        "owner_target": "operator",
+        "content": {
+          "recommended_fix": "Add explicit delivery acknowledgment verification before treating execution as complete.",
+          "autonomy_class": "proposal_only",
+          "verification_step": [
+            "Confirm Builder emits delivery_attempted and delivery_acked for the next run."
+          ],
+          "rollback_condition": [
+            "Rollback if the added check still allows intent without delivery proof."
+          ],
+          "expected_outcome": [
+            "Execution claims become evidence-backed."
+          ]
+        }
+      },
+      {
+        "packet_id": "pkt:security:1",
+        "packet_kind": "security_advisory",
+        "target_surface": "spark_intelligence_builder",
+        "created_at": "2026-03-28T09:58:00Z",
+        "created_by": "builder_core",
+        "evidence_lane": "realworld_validated",
+        "severity": "high",
+        "confidence": "medium",
+        "status": "open",
+        "summary": "Plugin provenance label missing on one output mutation.",
+        "evidence_refs": [],
+        "related_event_ids": [],
+        "related_packet_ids": [],
+        "contradiction_ids": [],
+        "owner_target": "operator",
+        "content": {
+          "advisory_type": "provenance_gap",
+          "claim": "A plugin or chip mutation may be reaching Builder output without explicit provenance.",
+          "falsifiability": "Downgrade if the next export shows complete provenance labels for the affected output path.",
+          "recommendation_class": "investigate"
+        }
+      },
+      {
+        "packet_id": "pkt:session:1",
+        "packet_kind": "incident_report",
+        "target_surface": "spark_researcher",
+        "created_at": "2026-03-28T09:59:00Z",
+        "created_by": "builder_core",
+        "evidence_lane": "realworld_validated",
+        "severity": "medium",
+        "confidence": "medium",
+        "status": "watching",
+        "summary": "Resume path may overwrite fuller history.",
+        "evidence_refs": [],
+        "related_event_ids": [],
+        "related_packet_ids": [],
+        "contradiction_ids": [],
+        "owner_target": "operator",
+        "content": {
+          "issue_type": "session_integrity_mismatch"
+        }
+      },
+      {
+        "packet_id": "pkt:reflection:1",
+        "packet_kind": "reflection_digest",
+        "target_surface": "shared_runtime",
+        "created_at": "2026-03-28T10:00:00Z",
+        "created_by": "builder_core",
+        "evidence_lane": "realworld_validated",
+        "severity": "low",
+        "confidence": "medium",
+        "status": "open",
+        "summary": "Recent issues cluster around execution proof and provenance clarity.",
+        "evidence_refs": [],
+        "related_event_ids": [],
+        "related_packet_ids": [],
+        "contradiction_ids": [],
+        "owner_target": "operator",
+        "content": {}
+      }
+    ]
+  },
+  "watchtower": {
+    "top_level_state": "degraded",
+    "health_dimensions": {
+      "delivery_health": {
+        "state": "degraded"
+      },
+      "execution_health": {
+        "state": "degraded"
+      },
+      "scheduler_freshness": {
+        "state": "healthy"
+      },
+      "environment_parity": {
+        "state": "healthy"
+      }
+    },
+    "observer_incidents": {
+      "open": 2
+    },
+    "observer_packets": {
+      "open": 6
+    },
+    "memory_shadow": {
+      "violations": 0
+    },
+    "session_integrity": {
+      "open": 1
+    }
+  },
+  "attachments": {
+    "snapshot_path": "C:/tmp/attachments.snapshot.json",
+    "active_chip_keys": [
+      "domain-chip-self-observer"
+    ],
+    "pinned_chip_keys": [],
+    "active_path_key": null
+  }
+}

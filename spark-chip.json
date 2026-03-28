@@ -1,0 +1,18 @@
+{
+  "schema_version": "spark-chip.v1",
+  "io_protocol": "spark-hook-io.v1",
+  "chip_name": "domain-chip-self-observer",
+  "domain": "self-observer",
+  "description": "External self-observer chip",
+  "capabilities": [
+    "packets"
+  ],
+  "commands": {
+    "packets": [
+      "python",
+      "-m",
+      "src.domain_chip_self_observer",
+      "packets"
+    ]
+  }
+}
